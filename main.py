@@ -24,6 +24,11 @@ MOVES: dict[str, tuple[int, int]] = {
     "a": (-1, 0),
     "d": (1, 0),
     ".": (0, 0),
+    "a ": (-3, 0),
+    "d ": (3, 0),
+    "w ": (0, -3),
+    "s ": (0, 3),
+    
 }
 
 
@@ -50,6 +55,9 @@ def main() -> None:
 
     while True:
         renderer.render(world)
+
+        for i in world.entities:
+            print(i.name)
 
         command = renderer.get_command()
         if command is None or command == "q":
